@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pet & Cor — Cardiologia Veterinária | Dr. Cláudio Henriques Esteves</title>
+<meta name="description" content="Cardiologia veterinária especializada em Nova Friburgo-RJ. Dr. Cláudio Henriques Esteves. Avaliação cardíaca, ecocardiograma, Holter e mais. Agende agora."/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --rose:    #1a7a5e;
+  --rose-d:  #145f48;
+  --rose-lt: #e8f5f1;
+  --lav:     #e8621a;
+  --lav-lt:  #fef0e8;
+  --lav-mid: #f0a070;
+  --cream:   #f4faf7;
+  --white:   #FFFFFF;
+  --ink:     #0d2b1f;
+  --ink-mid: #2a5240;
+  --ink-lt:  #5a8070;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* TOPBAR */
+.topbar { background: var(--ink); color: #fff; overflow: hidden; height: 36px; display: flex; align-items: center; }
+.topbar-inner { display: flex; gap: 48px; white-space: nowrap; animation: marquee 30s linear infinite; font-size: 0.78rem; letter-spacing: .04em; font-weight: 400; }
+.topbar-inner span { display: inline-flex; align-items: center; gap: 6px; opacity: .88; }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 999; background: rgba(255,255,255,.97); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(26,122,94,.12); }
+.nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-logo-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--rose); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.nav-logo-icon svg { width: 24px; height: 24px; fill: white; }
+.nav-brand { display: flex; flex-direction: column; line-height: 1; }
+.nav-brand-main { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: var(--rose); }
+.nav-brand-sub { font-size: 0.68rem; font-weight: 500; color: var(--ink-lt); letter-spacing: .06em; text-transform: uppercase; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: .82rem; font-weight: 500; color: var(--ink-mid); letter-spacing: .03em; transition: color .2s; }
+.nav-links a:hover { color: var(--rose); }
+.nav-cta { background: var(--rose); color: white; border-radius: 32px; padding: 10px 22px; font-size: .82rem; font-weight: 600; letter-spacing: .04em; display: flex; align-items: center; gap: 8px; transition: background .2s, transform .2s; white-space: nowrap; flex-shrink: 0; }
+.nav-cta:hover { background: var(--rose-d); transform: translateY(-1px); }
+@media(max-width:768px){ .nav-links { display:none; } .nav-cta { padding: 9px 16px; font-size:.78rem; } }
+
+/* HERO */
+.hero { background: linear-gradient(135deg, var(--ink) 0%, #1a4033 60%, var(--ink-mid) 100%); color: white; min-height: 88vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+.hero::before { content:''; position:absolute; inset:0; background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E") repeat; opacity:.4; }
+.hero-inner { max-width: 1180px; margin: 0 auto; padding: 80px 24px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(232,98,26,.18); color: #f0a070; border: 1px solid rgba(232,98,26,.35); border-radius: 32px; padding: 6px 16px; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 20px; }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 700; line-height: 1.1; margin-bottom: 20px; color: white; }
+.hero h1 em { color: #7ee8c0; font-style: italic; }
+.hero-sub { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 32px; max-width: 480px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary { background: var(--rose); color: white; padding: 16px 32px; border-radius: 40px; font-size: .9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; transition: all .25s; border: none; cursor: pointer; }
+.btn-primary:hover { background: var(--rose-d); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(26,122,94,.4); }
+.btn-outline { background: transparent; color: white; padding: 15px 28px; border-radius: 40px; font-size: .88rem; font-weight: 500; border: 1.5px solid rgba(255,255,255,.35); display: inline-flex; align-items: center; gap: 8px; transition: all .25s; }
+.btn-outline:hover { border-color: white; background: rgba(255,255,255,.08); }
+.hero-rating { margin-top: 32px; display: flex; align-items: center; gap: 12px; }
+.stars { color: #fbbf24; font-size: 1.1rem; letter-spacing: 2px; }
+.hero-rating-text { font-size: .82rem; color: rgba(255,255,255,.65); }
+.hero-rating-text strong { color: white; font-weight: 600; }
+.hero-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 36px 32px; backdrop-filter: blur(8px); animation: float 5s ease-in-out infinite; }
+.hero-card-icon { width: 64px; height: 64px; background: var(--rose); border-radius: 18px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.hero-card-icon svg { width: 36px; height: 36px; fill: white; }
+.hero-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: white; margin-bottom: 10px; }
+.hero-card p { font-size: .88rem; color: rgba(255,255,255,.65); line-height: 1.65; margin-bottom: 24px; }
+.hero-card-badges { display: flex; flex-direction: column; gap: 10px; }
+.hero-badge { display: flex; align-items: center; gap: 10px; font-size: .82rem; color: rgba(255,255,255,.8); }
+.hero-badge-dot { width: 8px; height: 8px; background: #7ee8c0; border-radius: 50%; flex-shrink: 0; }
+@media(max-width:768px){ .hero-inner { grid-template-columns:1fr; gap:32px; } .hero-card { display:none; } }
+
+/* TICKER */
+.ticker { background: var(--rose); color: white; height: 44px; overflow: hidden; display: flex; align-items: center; }
+.ticker-inner { display: flex; gap: 56px; white-space: nowrap; animation: marquee 22s linear infinite; font-size: .8rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.ticker-inner span { display: inline-flex; align-items: center; gap: 10px; }
+.ticker-dot { color: rgba(255,255,255,.5); }
+
+/* SERVIÇOS */
+.section { padding: 80px 24px; }
+.section-inner { max-width: 1180px; margin: 0 auto; }
+.section-tag { display: inline-block; background: var(--rose-lt); color: var(--rose); border-radius: 32px; padding: 5px 16px; font-size: .75rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 14px; }
+.section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--ink); margin-bottom: 14px; line-height: 1.15; }
+.section-sub { font-size: .95rem; color: var(--ink-lt); line-height: 1.7; max-width: 560px; margin-bottom: 48px; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.scard { background: white; border-radius: 20px; border: 1.5px solid rgba(26,122,94,.1); overflow: hidden; cursor: pointer; transition: all .28s; display: flex; flex-direction: column; }
+.scard:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(26,122,94,.15); border-color: var(--rose); }
+.scard-top { padding: 28px 28px 0; }
+.scard-icon { width: 52px; height: 52px; background: var(--rose-lt); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.scard-icon svg { width: 28px; height: 28px; fill: var(--rose); }
+.scard-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.scard-desc { font-size: .84rem; color: var(--ink-lt); line-height: 1.65; margin-bottom: 20px; }
+.scard-body { padding: 0 28px 24px; margin-top: auto; }
+.scard-btn { width: 100%; background: var(--rose); color: white; border: none; border-radius: 40px; padding: 12px 20px; font-family: 'Jost', sans-serif; font-size: .84rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: background .2s; }
+.scard-btn:hover { background: var(--rose-d); }
+
+/* SCARCITY BAR */
+.scarcity-bar { background: linear-gradient(90deg, #1a4033, var(--ink)); padding: 14px 24px; }
+.scarcity-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; text-align: center; }
+.scarcity-fire { font-size: 1.3rem; }
+.scarcity-text { color: rgba(255,255,255,.9); font-size: .85rem; }
+.scarcity-text strong { color: #7ee8c0; }
+.scarcity-badge { background: var(--lav); color: white; border-radius: 32px; padding: 4px 14px; font-size: .75rem; font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
+
+/* PILLARS */
+.pillars { background: white; }
+.pillars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+.pillar { border: 1.5px solid rgba(26,122,94,.12); border-radius: 18px; padding: 28px 22px; text-align: center; transition: all .3s; cursor: default; }
+.pillar:hover { background: var(--rose); border-color: var(--rose); }
+.pillar:hover .pillar-icon { background: rgba(255,255,255,.2); }
+.pillar:hover .pillar-icon svg { fill: white; }
+.pillar:hover .pillar-title, .pillar:hover .pillar-text { color: white; }
+.pillar-icon { width: 52px; height: 52px; background: var(--rose-lt); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; transition: background .3s; }
+.pillar-icon svg { width: 26px; height: 26px; fill: var(--rose); transition: fill .3s; }
+.pillar-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; transition: color .3s; }
+.pillar-text { font-size: .8rem; color: var(--ink-lt); line-height: 1.6; transition: color .3s; }
+
+/* PARA QUEM É */
+.target { background: var(--lav-lt); }
+.target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.target-list { display: flex; flex-direction: column; gap: 14px; }
+.target-item { display: flex; align-items: flex-start; gap: 14px; background: white; border-radius: 14px; padding: 16px 20px; border: 1px solid rgba(232,98,26,.12); }
+.target-emoji { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.target-text { font-size: .88rem; color: var(--ink); line-height: 1.6; }
+.target-text strong { font-weight: 600; display: block; margin-bottom: 2px; }
+.target-visual { background: linear-gradient(135deg, var(--rose), var(--rose-d)); border-radius: 24px; padding: 40px; color: white; display: flex; flex-direction: column; gap: 20px; }
+.target-stat { text-align: center; }
+.target-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; }
+.target-stat-label { font-size: .8rem; opacity: .8; letter-spacing: .05em; }
+.target-divider { width: 1px; background: rgba(255,255,255,.2); align-self: stretch; }
+@media(max-width:768px){ .target-grid { grid-template-columns:1fr; } .target-visual { flex-direction:row; justify-content: space-around; padding: 24px; } .target-divider { width: 100%; height: 1px; } }
+
+/* WHY US */
+.whyus { background: var(--ink); }
+.whyus .section-title { color: white; }
+.whyus .section-sub { color: rgba(255,255,255,.55); }
+.whyus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.why-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 28px 24px; transition: all .3s; }
+.why-card:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.22); transform: translateY(-4px); }
+.why-card-icon { font-size: 1.8rem; margin-bottom: 14px; }
+.why-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: white; margin-bottom: 8px; }
+.why-card-text { font-size: .82rem; color: rgba(255,255,255,.6); line-height: 1.65; }
+
+/* DEPOIMENTOS */
+.testimonials { background: var(--cream); }
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.testi-card { background: white; border-radius: 18px; padding: 26px 24px; border: 1.5px solid rgba(26,122,94,.1); }
+.testi-stars { color: #fbbf24; font-size: .9rem; margin-bottom: 12px; }
+.testi-text { font-size: .88rem; color: var(--ink-mid); line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--rose-lt); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--rose); font-size: .9rem; flex-shrink: 0; }
+.testi-name { font-size: .84rem; font-weight: 600; color: var(--ink); }
+.testi-city { font-size: .75rem; color: var(--ink-lt); }
+
+/* GARANTIA */
+.garantia { background: white; }
+.garantia-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.gcard { text-align: center; padding: 28px 20px; border: 1.5px solid rgba(26,122,94,.1); border-radius: 18px; }
+.gcard-icon { font-size: 2.2rem; margin-bottom: 12px; }
+.gcard-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.gcard-text { font-size: .8rem; color: var(--ink-lt); line-height: 1.6; }
+@media(max-width:768px){ .garantia-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* MAPA */
+.mapa { background: var(--rose-lt); }
+.mapa-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.mapa-info { display: flex; flex-direction: column; gap: 20px; }
+.mapa-info-item { display: flex; align-items: flex-start; gap: 14px; }
+.mapa-info-icon { width: 42px; height: 42px; background: var(--rose); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mapa-info-icon svg { width: 20px; height: 20px; fill: white; }
+.mapa-info-label { font-size: .75rem; font-weight: 600; color: var(--ink-lt); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 3px; }
+.mapa-info-val { font-size: .9rem; color: var(--ink); font-weight: 500; }
+.mapa-frame { border-radius: 20px; overflow: hidden; border: 3px solid white; box-shadow: 0 8px 32px rgba(26,122,94,.15); }
+.mapa-frame iframe { width: 100%; height: 320px; border: none; display: block; }
+@media(max-width:768px){ .mapa-inner { grid-template-columns:1fr; } }
+
+/* CTA FINAL */
+.cta-final { background: linear-gradient(135deg, var(--ink) 0%, #1a4033 100%); padding: 80px 24px; text-align: center; }
+.cta-final h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); color: white; margin-bottom: 14px; }
+.cta-final p { color: rgba(255,255,255,.65); font-size: .95rem; margin-bottom: 36px; }
+
+/* FOOTER */
+footer { background: var(--ink); color: rgba(255,255,255,.55); }
+.footer-inner { max-width: 1180px; margin: 0 auto; padding: 40px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.footer-brand { display: flex; align-items: center; gap: 12px; }
+.footer-logo-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--rose); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.footer-logo-icon svg { width: 20px; height: 20px; fill: white; }
+.footer-brand-main { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: white; }
+.footer-brand-sub { font-size: .7rem; color: rgba(255,255,255,.4); letter-spacing: .05em; }
+.footer-text { font-size: .78rem; text-align: right; }
+@media(max-width:600px){ .footer-inner { flex-direction:column; text-align:center; } .footer-text { text-align:center; } }
+
+/* FLOAT WA */
+.float-wa {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  width: 62px; height: 62px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 28px rgba(37,211,102,.5);
+  cursor: pointer; overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+  text-decoration: none;
+}
+.float-wa:hover { transform: scale(1.1); }
+.float-wa svg { position: relative; z-index: 2; flex-shrink: 0; }
+.float-wa-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: #25D366; z-index: 1;
+  animation: pulse 2.4s infinite;
+}
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+/* ANIMATIONS */
+@keyframes marquee { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }
+@keyframes pulse { 0% { transform: scale(1); opacity:.7 } 70%,100% { transform: scale(1.55); opacity:0 } }
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes fadeUp { from { opacity:0; transform: translateY(32px) } to { opacity:1; transform:none } }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>❤️ Especialista em Cardiologia Veterinária</span><span>✦</span>
+    <span>📍 Nova Friburgo - RJ</span><span>✦</span>
+    <span>⭐ 4,9 no Google com 17 avaliações</span><span>✦</span>
+    <span>📞 (22) 98181-3231</span><span>✦</span>
+    <span>🐾 Atendimento humanizado para cães e gatos</span><span>✦</span>
+    <span>❤️ Especialista em Cardiologia Veterinária</span><span>✦</span>
+    <span>📍 Nova Friburgo - RJ</span><span>✦</span>
+    <span>⭐ 4,9 no Google com 17 avaliações</span><span>✦</span>
+    <span>📞 (22) 98181-3231</span><span>✦</span>
+    <span>🐾 Atendimento humanizado para cães e gatos</span><span>✦</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <div class="nav-brand">
+        <span class="nav-brand-main">Pet &amp; Cor</span>
+        <span class="nav-brand-sub">Cardiologia Veterinária</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#depoimentos">Avaliações</a></li>
+      <li><a href="#localizacao">Localização</a></li>
+    </ul>
+    <a href="https://wa.me/5522981813231?text=Olá!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20cardiológica." target="_blank" class="nav-cta">
+      <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.63A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z"/></svg>
+      Agendar Consulta
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        Cardiologia Veterinária Especializada
+      </div>
+      <h1>O coração do seu pet<br/><em>merece o melhor cuidado</em></h1>
+      <p class="hero-sub">Dr. Cláudio Henriques Esteves oferece diagnóstico cardiológico preciso e tratamento especializado para cães e gatos em Nova Friburgo e região.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/5522981813231?text=Olá!%20Quero%20agendar%20uma%20avaliação%20cardiológica%20para%20meu%20pet." target="_blank" class="btn-primary">
+          <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.63A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52zM12 22c-1.85 0-3.66-.5-5.24-1.44l-.37-.22-3.85 1.01 1.03-3.74-.24-.38A9.94 9.94 0 012 12C2 6.48 6.48 2 12 2c2.67 0 5.18 1.04 7.07 2.93A9.93 9.93 0 0122 12c0 5.52-4.48 10-10 10z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <a href="#servicos" class="btn-outline">Ver Serviços</a>
+      </div>
+      <div class="hero-rating">
+        <div class="stars">★★★★★</div>
+        <div class="hero-rating-text"><strong>4,9</strong> · 17 avaliações no Google</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <h3>Diagnóstico Preciso &amp; Humano</h3>
+      <p>Exames cardiológicos com equipamentos modernos e um atendimento que cuida também de você, tutor.</p>
+      <div class="hero-card-badges">
+        <div class="hero-badge"><div class="hero-badge-dot"></div>Ecocardiograma com Doppler</div>
+        <div class="hero-badge"><div class="hero-badge-dot"></div>Eletrocardiograma Digital</div>
+        <div class="hero-badge"><div class="hero-badge-dot"></div>Holter 24h</div>
+        <div class="hero-badge"><div class="hero-badge-dot"></div>Laudo detalhado ao tutor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>🐶 Cães e Gatos</span><span class="ticker-dot">✦</span>
+    <span>❤️ Ecocardiograma</span><span class="ticker-dot">✦</span>
+    <span>📊 Eletrocardiograma</span><span class="ticker-dot">✦</span>
+    <span>⏱ Holter 24h</span><span class="ticker-dot">✦</span>
+    <span>🩺 Avaliação Pré-Cirúrgica</span><span class="ticker-dot">✦</span>
+    <span>💊 Acompanhamento Cardiológico</span><span class="ticker-dot">✦</span>
+    <span>⭐ 4,9 no Google</span><span class="ticker-dot">✦</span>
+    <span>🐶 Cães e Gatos</span><span class="ticker-dot">✦</span>
+    <span>❤️ Ecocardiograma</span><span class="ticker-dot">✦</span>
+    <span>📊 Eletrocardiograma</span><span class="ticker-dot">✦</span>
+    <span>⏱ Holter 24h</span><span class="ticker-dot">✦</span>
+    <span>🩺 Avaliação Pré-Cirúrgica</span><span class="ticker-dot">✦</span>
+    <span>💊 Acompanhamento Cardiológico</span><span class="ticker-dot">✦</span>
+    <span>⭐ 4,9 no Google</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- SCARCITY -->
+<div class="scarcity-bar">
+  <div class="scarcity-inner">
+    <span class="scarcity-fire">🔥</span>
+    <span class="scarcity-text">
+      <strong>Vagas Limitadas esta semana!</strong> Agenda com alta procura —
+      não deixe a saúde do coração do seu pet para depois.
+    </span>
+    <span class="scarcity-badge">⚡ Garanta sua consulta</span>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section class="section" id="servicos">
+  <div class="section-inner">
+    <span class="section-tag reveal">Nossos Serviços</span>
+    <h2 class="section-title reveal">Cuidado cardíaco completo<br/>para o seu pet</h2>
+    <p class="section-sub reveal">Exames modernos e acompanhamento especializado para garantir uma vida longa e saudável para seu melhor amigo.</p>
+    <div class="services-grid">
+
+      <div class="scard reveal" onclick="window.open('https://wa.me/5522981813231?text=Olá!%20Quero%20agendar%20um%20Ecocardiograma%20para%20meu%20pet.','_blank')">
+        <div class="scard-top">
+          <div class="scard-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <div class="scard-name">Ecocardiograma</div>
+          <div class="scard-desc">Ultrassonografia cardíaca com Doppler colorido. Avalia estruturas, função e fluxo sanguíneo do coração com imagem em tempo real.</div>
+        </div>
+        <div class="scard-body">
+          <button class="scard-btn">
+            <svg width="14" height="14" fill="white" viewBox="0 0 24 24"><path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.63A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z"/></svg>
+            Agendar pelo WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="scard reveal" onclick="window.open('https://wa.me/5522981813231?text=Olá!%20Quero%20agendar%20um%20Eletrocardiograma%20para%20meu%20pet.','_blank')">
+        <div class="scard-top">
+          <div class="scard-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 2-9 2 6h7"/><rect x="0" y="0" width="0" height="0" fill="none" stroke="none"/></svg>
+          </div>
+          <div class="scard-name">Eletrocardiograma</div>
+          <div class="scard-desc">Registro digital do ritmo e atividade elétrica do coração. Fundamental para detectar arritmias e alterações cardíacas.</div>
+        </div>
+        <div class="scard-body">
+          <button class="scard-btn">
+            <svg width="14" height="14" fill="white" viewBox="0 0 24 24"><path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.63A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z"/></svg>
+            Agendar pelo WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="scard reveal" onclick="window.open('https://wa.me/5522981813231?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20Holter%2024h%20para%20meu%20pet.','_blank')">
+        <div class="scard-top">
+          <div class="scard-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 2a8 8 0 110 16A8 8 0 0112 4zm-.5 4v5l4.25 2.52.75-1.23-3.5-2.09V8h-1.5z"/></svg>
+          </div>
+          <div class="scard-name">Holter 24 Horas</div>
+          <div class="scard-desc">Monitoramento contínuo do ritmo cardíaco por 24 horas. Detecta arritmias intermitentes que podem não aparecer no ECG convencional.</div>
+        </div>
+        <div class="scard-body">
+          <button class="scard-btn">
+            <svg width="14" height="14" fill="white" viewBox="0 0 24 24"><path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.63A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z"/></svg>
+            Agendar pelo WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="scard reveal" onclick="window.open('https://wa.me/5522981813231?text=Olá!%20Quero%20agendar%20uma%20Avaliação%20Pré-Cirúrgica%20para%20meu%20pet.','_blank')">
+        <div class="scard-top">
+          <div class="scard-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <div class="scard-name">Avaliação Pré-Cirúrgica</div>
+          <div class="scard-desc">Avaliação cardiológica obrigatória antes de procedimentos anestésicos. Garante a segurança do seu pet durante a cirurgia.</div>
+        </div>
+        <div class="scard-body">
+          <button class="scard-btn">
+            <svg width="14" height="14" fill="white" viewBox="0 0 24 24"><path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.63A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z"/></svg>
+            Agendar pelo WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="scard reveal" onclick="window.open('https://wa.me/5522981813231?text=Olá!%20Quero%20agendar%20uma%20Consulta%20Cardiológica%20para%20meu%20pet.','_blank')">
+        <div class="scard-top">
+          <div class="scard-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <div class="scard-name">Consulta Cardiológica</div>
+          <div class="scard-desc">Anamnese detalhada, ausculta cardíaca e orientação completa ao tutor. Acompanhamento periódico de pacientes cardiopatas.</div>
+        </div>
+        <div class="scard-body">
+          <button class="scard-btn">
+            <svg width="14" height="14" fill="white" viewBox="0 0 24 24"><path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.63A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z"/></svg>
+            Agendar pelo WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="scard reveal" onclick="window.open('https://wa.me/5522981813231?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20Aferição%20de%20Pressão%20Arterial%20para%20meu%20pet.','_blank')">
+        <div class="scard-top">
+          <div class="scard-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+          <div class="scard-name">Pressão Arterial</div>
+          <div class="scard-desc">Aferição não invasiva da pressão arterial. Essencial para pacientes hipertensos, renais crônicos e portadores de doenças cardíacas.</div>
+        </div>
+        <div class="scard-body">
+          <button class="scard-btn">
+            <svg width="14" height="14" fill="white" viewBox="0 0 24 24"><path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.63A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z"/></svg>
+            Agendar pelo WhatsApp
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="section pillars" id="sobre">
+  <div class="section-inner">
+    <span class="section-tag reveal">Por que a Pet & Cor</span>
+    <h2 class="section-title reveal">5 razões para confiar<br/>no cuidado do seu pet</h2>
+    <div class="pillars-grid" style="margin-top: 40px;">
+      <div class="pillar reveal">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+        <div class="pillar-title">Especialização Genuína</div>
+        <div class="pillar-text">Dr. Cláudio é especialista dedicado exclusivamente à cardiologia veterinária.</div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div>
+        <div class="pillar-title">Equipamentos Modernos</div>
+        <div class="pillar-text">Tecnologia de ponta para diagnóstico preciso: eco com Doppler, ECG digital e Holter.</div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="pillar-title">Atendimento Humanizado</div>
+        <div class="pillar-text">Explicações claras ao tutor e cuidado especial com o bem-estar do animal durante o exame.</div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div>
+        <div class="pillar-title">Laudo Detalhado</div>
+        <div class="pillar-text">Relatórios completos e acessíveis para o tutor e para o veterinário responsável pelo pet.</div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></div>
+        <div class="pillar-title">Localização Central</div>
+        <div class="pillar-text">No coração de Nova Friburgo, no ARP — de fácil acesso para toda a região serrana.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="section target">
+  <div class="section-inner">
+    <span class="section-tag reveal">Para quem é indicado</span>
+    <h2 class="section-title reveal">Seu pet precisa de<br/>avaliação cardiológica?</h2>
+    <div class="target-grid" style="margin-top: 40px;">
+      <div class="target-list">
+        <div class="target-item reveal">
+          <div class="target-emoji">🐾</div>
+          <div class="target-text"><strong>Raças predispostas a cardiopatias</strong>Cavalier King Charles, Boxer, Dachshund, Golden Retriever e outras raças com predisposição genética.</div>
+        </div>
+        <div class="target-item reveal">
+          <div class="target-emoji">😮‍💨</div>
+          <div class="target-text"><strong>Pets com tosse, cansaço ou falta de ar</strong>Sinais que podem indicar problemas cardíacos e merecem avaliação especializada urgente.</div>
+        </div>
+        <div class="target-item reveal">
+          <div class="target-emoji">🔊</div>
+          <div class="target-text"><strong>Sopro cardíaco detectado</strong>Quando o veterinário clínico ausculta um sopro e indica investigação cardiológica aprofundada.</div>
+        </div>
+        <div class="target-item reveal">
+          <div class="target-emoji">🏥</div>
+          <div class="target-text"><strong>Antes de qualquer cirurgia</strong>Avaliação pré-operatória obrigatória para pets acima de 7 anos ou com histórico cardíaco.</div>
+        </div>
+        <div class="target-item reveal">
+          <div class="target-emoji">💊</div>
+          <div class="target-text"><strong>Pacientes em tratamento cardíaco</strong>Acompanhamento periódico para ajuste de medicação e monitoramento da evolução.</div>
+        </div>
+      </div>
+      <div class="target-visual reveal">
+        <div class="target-stat">
+          <div class="target-stat-num">1 em 10</div>
+          <div class="target-stat-label">cães desenvolve doença cardíaca ao longo da vida</div>
+        </div>
+        <div class="target-divider"></div>
+        <div class="target-stat">
+          <div class="target-stat-num">4,9 ⭐</div>
+          <div class="target-stat-label">avaliação no Google por pacientes satisfeitos</div>
+        </div>
+        <div class="target-divider"></div>
+        <div class="target-stat">
+          <div class="target-stat-num">100%</div>
+          <div class="target-stat-label">dedicação à cardiologia veterinária</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section whyus">
+  <div class="section-inner">
+    <span class="section-tag reveal" style="background:rgba(255,255,255,.1);color:#7ee8c0;">Dr. Cláudio Henriques Esteves</span>
+    <h2 class="section-title reveal">Por que escolher<br/>a Pet &amp; Cor?</h2>
+    <p class="section-sub reveal">Um espaço pensado para o conforto do seu pet e a tranquilidade de quem ama.</p>
+    <div class="whyus-grid" style="margin-top: 40px;">
+      <div class="why-card reveal">
+        <div class="why-card-icon">🎓</div>
+        <div class="why-card-title">Formação Especializada</div>
+        <div class="why-card-text">Médico veterinário com especialização em cardiologia, com foco exclusivo no coração dos pequenos animais.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-card-icon">🔬</div>
+        <div class="why-card-title">Tecnologia de Diagnóstico</div>
+        <div class="why-card-text">Ecocardiógrafo com Doppler colorido, ECG digital e aparelho de Holter disponíveis no local.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-card-icon">💬</div>
+        <div class="why-card-title">Comunicação Clara</div>
+        <div class="why-card-text">Laudos explicados em linguagem acessível. Você sairá do consultório entendendo tudo sobre o coração do seu pet.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-card-icon">📱</div>
+        <div class="why-card-title">Agendamento Fácil</div>
+        <div class="why-card-text">Marque sua consulta diretamente pelo WhatsApp, de forma rápida e sem burocracia.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section testimonials" id="depoimentos">
+  <div class="section-inner">
+    <span class="section-tag reveal">Avaliações</span>
+    <h2 class="section-title reveal">O que os tutores<br/>dizem sobre nós</h2>
+    <div class="testi-grid" style="margin-top:40px;">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"O Dr. Cláudio é simplesmente incrível. Minha Mel, uma Golden de 9 anos, foi detectada com sopro cardíaco. Ele explicou tudo com paciência e cuidado. Me senti muito segura nas mãos dele."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RL</div>
+          <div>
+            <div class="testi-name">Renata Loureiro</div>
+            <div class="testi-city">Nova Friburgo - RJ</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Meu Buldogue Francês precisava de avaliação pré-cirúrgica e o atendimento na Pet & Cor foi impecável. Laudo detalhado, entregue rápido. Voltarei sempre que precisar!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MF</div>
+          <div>
+            <div class="testi-name">Marcus Ferreira</div>
+            <div class="testi-city">Teresópolis - RJ</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Vim de Friburgo com muita ansiedade sobre o coração da minha gata Âmbar. O Dr. Cláudio me acalmou, fez o ecocardiograma com muita habilidade e explicou cada detalhe. Que profissional!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CS</div>
+          <div>
+            <div class="testi-name">Carla Siqueira</div>
+            <div class="testi-city">Nova Friburgo - RJ</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Meu Cavalier King Charles tinha episódios de tosse. O Holter 24h confirmou arritmia e hoje ele está tratado e bem. Só tenho gratidão pelo trabalho do Dr. Cláudio. Super recomendo!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JP</div>
+          <div>
+            <div class="testi-name">Juliana Prado</div>
+            <div class="testi-city">Bom Jardim - RJ</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Consultório organizado, profissional excelente e atendimento que vai além do esperado. Agendei pelo WhatsApp e foi tudo muito simples. Meu Dachshund sairá de lá muito bem cuidado."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">TA</div>
+          <div>
+            <div class="testi-name">Thiago Amorim</div>
+            <div class="testi-city">Nova Friburgo - RJ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="section garantia">
+  <div class="section-inner">
+    <span class="section-tag reveal">Nossos Compromissos</span>
+    <h2 class="section-title reveal">Segurança em cada<br/>etapa do cuidado</h2>
+    <div class="garantia-grid" style="margin-top:40px;">
+      <div class="gcard reveal">
+        <div class="gcard-icon">🩺</div>
+        <div class="gcard-title">Diagnóstico Preciso</div>
+        <div class="gcard-text">Exames com equipamentos calibrados e metodologia atualizada para resultados confiáveis.</div>
+      </div>
+      <div class="gcard reveal">
+        <div class="gcard-icon">📋</div>
+        <div class="gcard-title">Laudo Completo</div>
+        <div class="gcard-text">Documentação detalhada do exame entregue ao tutor e ao veterinário de referência.</div>
+      </div>
+      <div class="gcard reveal">
+        <div class="gcard-icon">🐾</div>
+        <div class="gcard-title">Bem-estar Animal</div>
+        <div class="gcard-text">Procedimentos pensados para minimizar o estresse do pet durante toda a avaliação.</div>
+      </div>
+      <div class="gcard reveal">
+        <div class="gcard-icon">💚</div>
+        <div class="gcard-title">Suporte ao Tutor</div>
+        <div class="gcard-text">Orientação completa sobre o diagnóstico e o plano terapêutico em linguagem acessível.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="section mapa" id="localizacao">
+  <div class="section-inner">
+    <span class="section-tag reveal">Onde estamos</span>
+    <h2 class="section-title reveal">Fácil de encontrar<br/>no centro de Friburgo</h2>
+    <div class="mapa-inner" style="margin-top:40px;">
+      <div class="mapa-info">
+        <div class="mapa-info-item reveal">
+          <div class="mapa-info-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+          </div>
+          <div>
+            <div class="mapa-info-label">Endereço</div>
+            <div class="mapa-info-val">Av. Conselheiro Július Arp, 80<br/>Bloco 1 / Loja 111 — Centro<br/>Nova Friburgo - RJ, 28623-000</div>
+          </div>
+        </div>
+        <div class="mapa-info-item reveal">
+          <div class="mapa-info-icon">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          </div>
+          <div>
+            <div class="mapa-info-label">Telefone / WhatsApp</div>
+            <div class="mapa-info-val">(22) 98181-3231</div>
+          </div>
+        </div>
+        <div class="mapa-info-item reveal">
+          <div class="mapa-info-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 2a8 8 0 110 16A8 8 0 0112 4zm-.5 4v5l4.25 2.52.75-1.23-3.5-2.09V8h-1.5z"/></svg>
+          </div>
+          <div>
+            <div class="mapa-info-label">Horário de Atendimento</div>
+            <div class="mapa-info-val">Consulte disponibilidade<br/>pelo WhatsApp</div>
+          </div>
+        </div>
+        <a href="https://wa.me/5522981813231?text=Olá!%20Quero%20visitar%20o%20consultório%20e%20agendar%20uma%20consulta." target="_blank" class="btn-primary reveal" style="align-self:flex-start; margin-top:8px;">
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.63A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z"/></svg>
+          Como chegar pelo WhatsApp
+        </a>
+      </div>
+      <div class="mapa-frame reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3685.1!2d-42.5308!3d-22.2808!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDE2JzUwLjkiUyA0MsKwMzEnNTEuMiJX!5e0!3m2!1spt-BR!2sbr!4v1678900000000!5m2!1spt-BR!2sbr"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Localização Pet & Cor Nova Friburgo">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contato">
+  <div class="reveal">
+    <h2>O coração do seu pet<br/>não pode esperar.</h2>
+    <p>Agende agora pelo WhatsApp e garanta uma vaga com o Dr. Cláudio Henriques Esteves.</p>
+    <a href="https://wa.me/5522981813231?text=Olá!%20Quero%20agendar%20uma%20consulta%20cardiológica%20para%20meu%20pet." target="_blank" class="btn-primary" style="display:inline-flex; margin: 0 auto;">
+      <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.63A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52zM12 22c-1.85 0-3.66-.5-5.24-1.44l-.37-.22-3.85 1.01 1.03-3.74-.24-.38A9.94 9.94 0 012 12C2 6.48 6.48 2 12 2c2.67 0 5.18 1.04 7.07 2.93A9.93 9.93 0 0122 12c0 5.52-4.48 10-10 10z"/></svg>
+      Agendar pelo WhatsApp agora
+    </a>
+    <div style="margin-top:24px; color:rgba(255,255,255,.4); font-size:.8rem;">
+      ⭐ 4,9 no Google · (22) 98181-3231 · Nova Friburgo - RJ
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <div>
+        <div class="footer-brand-main">Pet &amp; Cor</div>
+        <div class="footer-brand-sub">Cardiologia Veterinária</div>
+      </div>
+    </div>
+    <div class="footer-text">
+      Dr. Cláudio Henriques Esteves<br/>
+      Av. Conselheiro Július Arp, 80 — Nova Friburgo/RJ<br/>
+      (22) 98181-3231
+    </div>
+  </div>
+</footer>
+
+<!-- FLOAT WA -->
+<a href="https://wa.me/5522981813231?text=Olá!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." target="_blank" class="float-wa" aria-label="WhatsApp">
+  <div class="float-wa-ring"></div>
+  <svg width="28" height="28" fill="white" viewBox="0 0 24 24" style="position:relative;z-index:2;flex-shrink:0">
+    <path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.63A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52zM12 22c-1.85 0-3.66-.5-5.24-1.44l-.37-.22-3.85 1.01 1.03-3.74-.24-.38A9.94 9.94 0 012 12C2 6.48 6.48 2 12 2c2.67 0 5.18 1.04 7.07 2.93A9.93 9.93 0 0122 12c0 5.52-4.48 10-10 10zm5.47-7.4c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07a8.16 8.16 0 01-2.4-1.48 9.12 9.12 0 01-1.66-2.07c-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.68-1.64-.93-2.25-.24-.6-.49-.52-.68-.53-.17-.01-.37-.01-.57-.01s-.52.07-.8.37c-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.19-.57-.34z"/>
+  </svg>
+</a>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(
+  entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') }),
+  { threshold: 0.1 }
+);
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ECG icon inline fix
+document.querySelectorAll('.scard-icon svg').forEach((svg, i) => {
+  if(i === 1) {
+    svg.innerHTML = '<polyline points="3,12 6,12 8,6 11,18 13,9 15,15 18,12 21,12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.querySelector('polyline').style.stroke = 'var(--rose)';
+  }
+});
+</script>
+</body>
+</html>
